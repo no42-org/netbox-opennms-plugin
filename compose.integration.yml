@@ -7,7 +7,7 @@
 #   docker compose -f compose.yml -f compose.integration.yml run --rm netbox '<cmd>'
 services:
   opennms-db:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -33,6 +33,10 @@ services:
       POSTGRES_PORT: "5432"
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      # Horizon 36 rejects PostgreSQL 19 by default. The limit is exclusive.
+      # The installer ignores JAVA_OPTS, so the property goes through the JVM's
+      # own variable.
+      JAVA_TOOL_OPTIONS: -Dopennms.postgresql.maxVersion=20
     healthcheck:
       test:
         - CMD

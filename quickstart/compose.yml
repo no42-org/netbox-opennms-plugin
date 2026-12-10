@@ -33,14 +33,14 @@ x-netbox-env: &netbox-env
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_DB: netbox
       POSTGRES_USER: netbox
       POSTGRES_PASSWORD: netbox
     volumes:
       # postgres:18 moved PGDATA below /var/lib/postgresql, so mount the parent.
-      - netbox-postgres-pg18:/var/lib/postgresql
+      - netbox-postgres-pg19:/var/lib/postgresql
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "netbox", "-d", "netbox"]
       interval: 5s
@@ -97,7 +97,7 @@ services:
 
   # --- optional: a disposable OpenNMS Horizon 36 (docker compose --profile opennms) ---
   opennms-db:
-    image: postgres:18
+    image: postgres:19
     profiles: ["opennms"]
     environment:
       POSTGRES_USER: postgres
@@ -125,6 +125,10 @@ services:
       POSTGRES_PORT: "5432"
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      # Horizon 36 rejects PostgreSQL 19 by default. The limit is exclusive.
+      # The installer ignores JAVA_OPTS, so the property goes through the JVM's
+      # own variable.
+      JAVA_TOOL_OPTIONS: -Dopennms.postgresql.maxVersion=20
     ports:
       - "8980:8980"
     healthcheck:
@@ -141,9 +145,11 @@ services:
       start_period: 180s
 
 volumes:
-  # Renamed from netbox-postgres on the PG16→18 bump: PG18 cannot open PG16 data
-  # files, so existing demos start fresh instead of crashing. An old
-  # netbox-postgres volume is left untouched — dump it with a postgres:16
-  # container if you still need the data, or `docker volume rm` it.
-  netbox-postgres-pg18:
+  # The volume name carries the PostgreSQL major version. A new major cannot
+  # open the data files of an older one, so rename the volume on every major
+  # bump. Existing demos then start fresh instead of crashing. Older volumes
+  # (netbox-postgres from 16, netbox-postgres-pg18) are left untouched. Dump one
+  # with a postgres container of its version if you still need the data, or
+  # `docker volume rm` it.
+  netbox-postgres-pg19:
   netbox-media:

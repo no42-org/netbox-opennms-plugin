@@ -111,7 +111,7 @@ services:
       retries: 30
 
   opennms:
-    image: opennms/horizon:36.0.6
+    image: opennms/horizon:37.0.0
     profiles: ["opennms"]
     depends_on:
       opennms-db:
@@ -125,7 +125,7 @@ services:
       POSTGRES_PORT: "5432"
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      # Horizon 36 rejects PostgreSQL 19 by default. The limit is exclusive.
+      # Horizon 37 rejects PostgreSQL 19 by default. The limit is exclusive.
       # The installer ignores JAVA_OPTS, so the property goes through the JVM's
       # own variable.
       JAVA_TOOL_OPTIONS: -Dopennms.postgresql.maxVersion=20

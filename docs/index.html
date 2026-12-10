@@ -22,7 +22,7 @@
     </p>
     <div class="meta">
       <a href="https://github.com/no42-org/netbox-opennms-plugin">github.com/no42-org/netbox-opennms-plugin</a>
-      &nbsp;·&nbsp; MIT &nbsp;·&nbsp; NetBox 4.6.1+ &nbsp;·&nbsp; Python 3.12+ &nbsp;·&nbsp; OpenNMS Horizon 36
+      &nbsp;·&nbsp; MIT &nbsp;·&nbsp; NetBox 4.6.1+ &nbsp;·&nbsp; Python 3.12+ &nbsp;·&nbsp; OpenNMS Horizon 37
     </div>
   </header>
 
@@ -61,7 +61,7 @@
 │   ├── forms.py  views.py  tables.py  navigation.py  urls.py  api/  templates/
 │   └── tests/                 #   unit suite + live-OpenNMS integration + spike
 ├── compose.yml                # test stack (Postgres + Redis + NetBox test runner)
-├── compose.integration.yml    # overlay: disposable OpenNMS Horizon 36
+├── compose.integration.yml    # overlay: disposable OpenNMS Horizon 37
 ├── Makefile                   # every CI + dev command (lint/test/build/integration)
 ├── quickstart/                # runnable demo: NetBox UI + worker + OpenNMS + seed
 ├── docs/                      # this page + screenshots
@@ -161,10 +161,10 @@ make build</code></pre>
     <div class="sec-head"><span class="idx">06</span><h2>End-to-end tests</h2></div>
     <p class="sec-intro">
       The unit suite never depends on OpenNMS. The live round-trip boots a disposable
-      OpenNMS Horizon 36 and drives real requisition imports — it is gated on
+      OpenNMS Horizon 37 and drives real requisition imports — it is gated on
       <code>OPENNMS_LIVE_URL</code>, runs nightly in CI, and on demand.
     </p>
-<pre><code># boot a throwaway OpenNMS Horizon 36 and run the live round-trip
+<pre><code># boot a throwaway OpenNMS Horizon 37 and run the live round-trip
 make integration
 
 # the exploratory spike (captures real /foreignSourcesConfig payloads)
@@ -182,7 +182,7 @@ make integration-spike</code></pre>
     <p class="sec-intro">
       To click through a real feature — author a Requisition, add detectors/policies,
       dry-run, and Sync a node into OpenNMS — bring up the seeded quickstart stack:
-      NetBox (UI + worker) <em>and</em> a disposable OpenNMS Horizon 36. It lives in
+      NetBox (UI + worker) <em>and</em> a disposable OpenNMS Horizon 37. It lives in
       <a href="https://github.com/no42-org/netbox-opennms-plugin/tree/main/quickstart">quickstart/</a>.
     </p>
     <div class="note">
@@ -195,7 +195,7 @@ make integration-spike</code></pre>
 <pre><code># NetBox UI + background worker only (point the plugin at your own OpenNMS)
 docker compose up -d
 
-# …or the full self-contained loop incl. a disposable OpenNMS Horizon 36
+# …or the full self-contained loop incl. a disposable OpenNMS Horizon 37
 docker compose --profile opennms up -d</code></pre>
     <p>
       First boot runs migrations, creates the superuser, and initializes OpenNMS's

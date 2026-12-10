@@ -2,7 +2,7 @@
 # testing. NOT for production — fixed throwaway secrets, no TLS, ephemeral data.
 #
 #   docker compose up -d                     # NetBox UI + worker (bring your own OpenNMS)
-#   docker compose --profile opennms up -d   # + a disposable OpenNMS Horizon 36
+#   docker compose --profile opennms up -d   # + a disposable OpenNMS Horizon 37
 #
 # NetBox UI:  http://localhost:8000   (admin / admin)
 # OpenNMS UI: http://localhost:8980/opennms   (admin / admin, with --profile opennms)
@@ -95,7 +95,7 @@ services:
       - rqworker
     restart: unless-stopped
 
-  # --- optional: a disposable OpenNMS Horizon 36 (docker compose --profile opennms) ---
+  # --- optional: a disposable OpenNMS Horizon 37 (docker compose --profile opennms) ---
   opennms-db:
     image: postgres:19
     profiles: ["opennms"]

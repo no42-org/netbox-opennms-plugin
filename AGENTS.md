@@ -10,7 +10,7 @@ idempotent render-and-replace.
 - `make verify` — ruff + full unit suite in a throwaway NetBox stack (the CI gate)
 - `make test` / `make lint` — the two halves individually
 - `make build` — wheel + sdist into `dist/` (pinned python image)
-- `make integration` — live OpenNMS Horizon 36 round-trip (slow; boots OpenNMS)
+- `make integration` — live OpenNMS Horizon 37 round-trip (slow; boots OpenNMS)
 - `make makemigrations` — generate plugin migrations + assert none missing
 - Single test: `docker compose -f compose.yml run --rm netbox \
   '/opt/netbox/venv/bin/python manage.py test netbox_opennms.tests.<module>.<TestCase> -v2'`

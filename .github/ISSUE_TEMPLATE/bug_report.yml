@@ -38,7 +38,7 @@ body:
     id: opennms-version
     attributes:
       label: OpenNMS version
-      placeholder: "Horizon 36.0.2"
+      placeholder: "Horizon 37.0.0"
   - type: textarea
     id: logs
     attributes:

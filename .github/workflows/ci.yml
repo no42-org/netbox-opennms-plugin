@@ -24,7 +24,7 @@ jobs:
     uses: ./.github/workflows/quality-gates.yml  # zizmor: ignore[self-repository]
 
   integration:
-    name: Live OpenNMS Horizon 36 round-trip
+    name: Live OpenNMS Horizon round-trip
     runs-on: ubuntu-24.04
     # Bound the run — OpenNMS boot is slow and the healthcheck can loop a while.
     timeout-minutes: 30

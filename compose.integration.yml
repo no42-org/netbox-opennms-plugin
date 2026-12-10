@@ -1,4 +1,4 @@
-# Integration overlay (Story 4.4): adds a disposable OpenNMS Horizon 36 to the
+# Integration overlay (Story 4.4): adds a disposable OpenNMS Horizon 37 to the
 # base test stack and points the netbox test container at it. Used by
 # `make integration` (and the nightly CI job) for the live round-trip — it is NOT
 # part of `make verify`. Boot is slow (OpenNMS is a Java app + schema init), so

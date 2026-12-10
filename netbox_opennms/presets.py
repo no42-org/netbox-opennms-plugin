@@ -76,7 +76,7 @@ DETECTOR_PRESETS = {
 
 # preset key -> {class, parameters (defaults incl. matchBehavior), schema}
 # One entry per built-in OpenNMS provisioning policy class. The class names +
-# parameters are an OpenNMS-version contract (Horizon 36) — a first cut that MUST
+# parameters are an OpenNMS-version contract (Horizon 37) — a first cut that MUST
 # be confirmed by the live ``make integration`` round-trip before shipping.
 _MATCH = ("matchBehavior", "Match behavior", "ALL_PARAMETERS")
 POLICY_PRESETS = {

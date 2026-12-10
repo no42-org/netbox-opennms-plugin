@@ -1,10 +1,10 @@
 # Copyright 2026 Ronny Trommer <ronny@no42.org>
 # SPDX-License-Identifier: MIT
-"""Live OpenNMS Horizon 36 round-trip + PRESET LIVE-VERIFY (Epic 5).
+"""Live OpenNMS Horizon 37 round-trip + PRESET LIVE-VERIFY (Epic 5).
 
 SKIPPED unless ``OPENNMS_LIVE_URL`` (+ ``OPENNMS_LIVE_USERNAME`` /
 ``OPENNMS_LIVE_PASSWORD``) is set, so ``make verify`` stays green without OpenNMS.
-``make integration`` boots a throwaway H36 and runs this.
+``make integration`` boots a throwaway H37 and runs this.
 
 This is the Epic 5 HARD GATE. The detector/policy preset registry encodes an
 OpenNMS-version contract (class names + parameters) that a unit test cannot
@@ -254,7 +254,7 @@ class OpenNMSRoundTripTest(TestCase):
         # The drift reconciler's contract: list the netbox.* requisitions OpenNMS
         # holds (GET /rest/requisitions JSON shape) and delete the requisition +
         # foreign-source shell of an orphan. Validates list_requisition_names +
-        # delete_requisition + delete_foreign_source against real H36.
+        # delete_requisition + delete_foreign_source against real H37.
         requisition = self._requisition_with_icmp()
         self._device_node()
         nodes = resolve(FS).nodes

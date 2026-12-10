@@ -1,6 +1,6 @@
 # netbox-opennms-plugin
 
-Provision NetBox devices and virtual machines into **OpenNMS Horizon 36** as requisition nodes.
+Provision NetBox devices and virtual machines into **OpenNMS Horizon 37** as requisition nodes.
 NetBox holds the monitoring intent. The plugin renders it into OpenNMS requisitions and imports them over the REST provisioning API.
 
 [![CI](https://github.com/no42-org/netbox-opennms-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/no42-org/netbox-opennms-plugin/actions/workflows/ci.yml)
@@ -64,11 +64,11 @@ flowchart LR
 | --- | --- |
 | NetBox | 4.6.1+ ![verified against](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno42-org%2Fnetbox-opennms-plugin%2Fmain%2Fcompose.yml&search=netboxcommunity%2Fnetbox%3Av(%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B)&replace=%241&label=verified%20against&color=blue) |
 | Python | 3.12+ |
-| OpenNMS | Horizon 36 |
+| OpenNMS | Horizon 37 |
 
 ## Try it locally
 
-The [`quickstart/`](quickstart/) stack runs a throwaway NetBox (UI and worker) and a disposable OpenNMS Horizon 36.
+The [`quickstart/`](quickstart/) stack runs a throwaway NetBox (UI and worker) and a disposable OpenNMS Horizon 37.
 It uses fixed throwaway secrets and is not for production.
 
 1. Start the stack:
@@ -517,7 +517,7 @@ Everything runs in Docker.
 
 ```bash
 make verify          # ruff lint + full unit suite in a throwaway NetBox stack (the CI gate)
-make integration     # live round-trip against a disposable OpenNMS Horizon 36
+make integration     # live round-trip against a disposable OpenNMS Horizon 37
 ```
 
 Before opening a PR:
